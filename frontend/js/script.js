@@ -33,13 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: "Claude Code 101", desc: "Use Claude Code effectively in your daily development workflow.", date: "Aug 2026", link: "https://verify.skilljar.com/c/83pofu9caxjh" },
         { title: "Claude Code in Action", desc: "Integrate Claude Code into your development workflow.", date: "Aug 2026", link: "https://verify.skilljar.com/c/6fup3umpyfns" },
         { title: "Claude Platform 101", desc: "Build on the Claude Developer Platform from the ground up.", date: "Aug 2026", link: "https://verify.skilljar.com/c/pgoheyk7qe4z" },
-        { title: "Building with the Claude API", desc: "The full spectrum of working with Anthropic models using the Claude API.", date: "Aug 2026", link: "#" },
-        { title: "Introduction to Model Context Protocol", desc: "Build MCP servers/clients from scratch in Python to connect Claude to external services.", date: "Aug 2026", link: "#" },
-        { title: "Model Context Protocol: Advanced Topics", desc: "Advanced MCP patterns: sampling, notifications, file access, transport for production.", date: "Aug 2026", link: "#" },
-        { title: "Introduction to Agent Skills", desc: "Build, configure, and share Skills in Claude Code: reusable instructions.", date: "Aug 2026", link: "#" },
-        { title: "Introduction to Subagents", desc: "Use and create sub-agents to manage context, delegate tasks, and build workflows.", date: "Aug 2026", link: "#" },
-        { title: "Claude with Amazon Bedrock", desc: "First-of-its-kind AWS training: Anthropic models on Amazon Bedrock.", date: "Aug 2026", link: "#" },
-        { title: "Claude with Google Cloud's Vertex AI", desc: "The full spectrum of working with Anthropic models through Google Cloud's Vertex AI.", date: "Aug 2026", link: "#" },
     ];
 
     const certGrid = document.getElementById('cert-grid');

@@ -25,7 +25,7 @@ experience = [
             "Facilitating training in AI Engineering & Intelligent Systems.",
             "Facilitating training in Deep Learning & Advanced Generative AI.",
             "Responsible for expanding course curriculum with supplementary material to support student learning outcomes.",
-            "Delivering the AI Engineering track through structured video lessons and hands-on assignments covering prompt engineering, LLMs, RAG, and vector databases.",
+            "Delivering the AI Engineering track through structured video lessons and hands-on assignments covering prompt engineering, LLMs, RAG, and Agentic AI.",
         ],
     },
 ]
