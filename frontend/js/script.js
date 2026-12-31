@@ -80,10 +80,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Axiomat AI widget
     const axiomatTrigger = document.getElementById('axiomatTrigger');
     const axiomatPanel = document.getElementById('axiomatPanel');
+    const axiomatReset = document.getElementById('axiomatReset');
     const axiomatClose = document.getElementById('axiomatClose');
     const axiomatBody = document.getElementById('axiomatBody');
     const axiomatForm = document.getElementById('axiomatForm');
     const axiomatInput = document.getElementById('axiomatInput');
+    const initialChatNodes = new Set(axiomatBody.children);
+    const activeChatRequests = new Set();
+    let chatGeneration = 0;
 
     axiomatTrigger.addEventListener('click', () => {
         axiomatPanel.hidden = !axiomatPanel.hidden;
@@ -98,6 +102,19 @@ document.addEventListener('DOMContentLoaded', () => {
         axiomatTrigger.style.display = 'flex';
         document.body.style.overflow = '';
     });
+
+    axiomatReset.addEventListener('click', () => {
+        chatGeneration += 1;
+        activeChatRequests.forEach(controller => controller.abort());
+        activeChatRequests.clear();
+        Array.from(axiomatBody.children).forEach(child => {
+            if (!initialChatNodes.has(child)) child.remove();
+        });
+        axiomatInput.value = '';
+        axiomatInput.style.height = 'auto';
+        axiomatBody.scrollTop = 0;
+    });
+
     function addMessage(text, sender) {
         const msg = document.createElement('div');
         msg.className = sender === 'user' ? 'axiomat-msg axiomat-msg-user' : 'axiomat-msg axiomat-msg-bot';
@@ -109,6 +126,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function sendMessage(text) {
         if (!text.trim()) return;
+        const requestGeneration = chatGeneration;
+        const controller = new AbortController();
+        activeChatRequests.add(controller);
         addMessage(text, 'user');
         axiomatInput.value = '';
         axiomatInput.style.height = 'auto';
@@ -121,15 +141,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: text }),
+                signal: controller.signal,
             });
 
             const data = await response.json();
+            if (requestGeneration !== chatGeneration) return;
             thinkingMsg.remove(); // remove "thinking..." bubble
             addMessage(data.reply, 'bot');
         } catch (error) {
+            if (requestGeneration !== chatGeneration) return;
             console.error('Axiomat AI request failed:', error);
             thinkingMsg.remove();
             addMessage("Sorry, I'm having trouble connecting right now. Please try again.", 'bot');
+        } finally {
+            activeChatRequests.delete(controller);
         }
     }
 

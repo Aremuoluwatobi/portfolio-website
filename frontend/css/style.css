@@ -41,9 +41,9 @@ body {
 /* Global background grid + glow */
 body {
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        radial-gradient(circle at 50% 0%, rgba(74, 222, 156, 0.14), transparent 60%);
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(74, 222, 156, 0.09), transparent 60%);
     background-size: 28px 28px, 28px 28px, 100% 100%;
     background-attachment: fixed;
 }
@@ -242,18 +242,37 @@ body {
 }
 
 .divider {
-    width: 96%;
-    max-width: 1500px;
-    height: 2.5px;
-    background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+    width: 90%;
+    max-width: 1100px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(74, 222, 156, 0.2), transparent);
     margin: 0 auto;
 }
 
 .about {
-    max-width: 900px;
+    position: relative;
+    isolation: isolate;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 60px 24px;
+    padding: 80px 40px;
     text-align: center;
+}
+
+.about::before,
+#skills::before,
+#certifications::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(20, 30, 24, 0.64), rgba(13, 18, 16, 0.64));
+    border-top: 1px solid rgba(74, 222, 156, 0.1);
+    border-bottom: 1px solid rgba(74, 222, 156, 0.1);
+    pointer-events: none;
 }
 
 .eyebrow {
@@ -267,21 +286,30 @@ body {
 
 .about h2 {
     font-family: var(--font-heading);
-    font-size: 40px;
+    font-size: 34px;
     margin-bottom: 16px;
 }
 
 .about-text {
     color: var(--color-text-muted);
-    font-size: 20px;
-    margin-bottom: 12px;
+    max-width: 780px;
+    margin: 0 auto 12px;
+    font-size: 17px;
+    line-height: 1.7;
 }
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-top: 24px;
+}
+
+.stat {
+    padding: 16px 12px;
+    border: 1px solid rgba(74, 222, 156, 0.12);
+    border-radius: 10px;
+    background: rgba(10, 10, 10, 0.42);
 }
 
 .stat-value {
@@ -297,8 +325,20 @@ body {
 }
 
 @media (max-width: 640px) {
+    .about {
+        padding: 48px 24px;
+    }
+
+    .about h2 {
+        font-size: 26px;
+    }
+
+    .about-text {
+        font-size: 15px;
+    }
+
     .stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
         gap: 12px;
     }
 }
@@ -324,6 +364,7 @@ body {
 .project-image {
     width: 34%;
     min-width: 140px;
+    min-height: 180px;
     background: #161616;
     display: flex;
     align-items: center;
@@ -349,19 +390,21 @@ body {
 }
 
 .project-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: #2a2a2a;
-    color: #8a8a86;
+    width: 84px;
+    height: 84px;
+    border: 1px solid rgba(74, 222, 156, 0.28);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(19, 40, 33, 0.96), rgba(17, 24, 21, 0.9));
+    color: #4ade9c;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24), 0 0 36px rgba(74, 222, 156, 0.1);
 }
 
-.project-card.featured .project-icon {
-    background: #4ade9c;
-    color: #0d1f16;
+.project-icon svg {
+    width: 58px;
+    height: 58px;
 }
 
 .project-body {
@@ -452,6 +495,7 @@ body {
 
     .project-image {
         width: 100%;
+        min-height: 150px;
         padding: 24px;
     }
 }
@@ -589,6 +633,8 @@ body {
 
 /* SHARED SECTION HEADER (desktop-scaled, centered) */
 .section {
+    position: relative;
+    isolation: isolate;
     max-width: 1100px;
     margin: 0 auto;
     padding: 80px 40px;
@@ -873,12 +919,28 @@ body {
     color: #f2f0ea;
 }
 
+.axiomat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.axiomat-reset,
 .axiomat-close {
     background: none;
     border: none;
     color: #a3a39d;
-    font-size: 14px;
     cursor: pointer;
+    width: 32px;
+    height: 32px;
+}
+
+.axiomat-reset {
+    font-size: 20px;
+}
+
+.axiomat-close {
+    font-size: 14px;
 }
 
 .axiomat-body {
