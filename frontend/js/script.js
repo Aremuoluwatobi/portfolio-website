@@ -88,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const initialChatNodes = new Set(axiomatBody.children);
     const activeChatRequests = new Set();
     let chatGeneration = 0;
+    let isFirstMessage = true;
 
     axiomatTrigger.addEventListener('click', () => {
         axiomatPanel.hidden = !axiomatPanel.hidden;
@@ -105,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     axiomatReset.addEventListener('click', () => {
         chatGeneration += 1;
+        isFirstMessage = true;
         activeChatRequests.forEach(controller => controller.abort());
         activeChatRequests.clear();
         Array.from(axiomatBody.children).forEach(child => {
@@ -126,6 +128,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function sendMessage(text) {
         if (!text.trim()) return;
+        const firstMessage = isFirstMessage;
+        isFirstMessage = false;
         const requestGeneration = chatGeneration;
         const controller = new AbortController();
         activeChatRequests.add(controller);
@@ -140,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch('https://aremu-portfolio.onrender.com/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: text }),
+                body: JSON.stringify({ message: text, is_first_message: firstMessage }),
                 signal: controller.signal,
             });
 

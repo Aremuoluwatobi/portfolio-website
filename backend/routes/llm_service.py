@@ -7,7 +7,7 @@ Client = genai.Client(api_key=API_KEY)
 def get_ai_reply(prompt: str):
     try:
         interaction = Client.interactions.create(
-            model="gemini-flash-lite-latest",
+            model="gemini-3.5-flash-lite",
             input=prompt
         )
         return interaction.output_text.strip()

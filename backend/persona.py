@@ -80,5 +80,20 @@ Response guidelines:
 """
 
 
-def build_prompt(message: str) -> str:
-    return f"{PERSONA_PROMPT}\n\nHere is Aremu's verified information:\n{KNOWLEDGE_BASE}\n\nNow answer this question naturally and professionally: {message}"
+def build_prompt(message: str, is_first_message: bool = False) -> str:
+    if is_first_message:
+        turn_instruction = (
+            "This is the first reply in the conversation. Briefly introduce yourself as "
+            "Axiomat AI, then answer the user's question."
+        )
+    else:
+        turn_instruction = (
+            "This is a follow-up reply. Do not greet the user or introduce yourself; "
+            "answer the question directly."
+        )
+
+    return (
+        f"{PERSONA_PROMPT}\n\nHere is Aremu's verified information:\n{KNOWLEDGE_BASE}"
+        f"\n\n{turn_instruction}\n\n"
+        f"Now answer this question naturally and professionally: {message}"
+    )

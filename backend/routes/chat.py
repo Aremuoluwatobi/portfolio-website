@@ -9,6 +9,7 @@ router = APIRouter()
 
 class ChatRequest(BaseModel):
     message: str
+    is_first_message: bool = False
 
 
 class ChatResponse(BaseModel):
@@ -21,6 +22,6 @@ def chat(request: ChatRequest):
     if canned:
         return ChatResponse(reply=canned)
 
-    prompt = build_prompt(request.message)
+    prompt = build_prompt(request.message, request.is_first_message)
     ai_reply = get_ai_reply(prompt)
     return ChatResponse(reply=ai_reply)
